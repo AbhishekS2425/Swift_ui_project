@@ -113,7 +113,7 @@ struct ForgotPasswordView: View {
             }
         }
         .navigationDestination(isPresented: $viewModel.showSuccess) {
-            SuccessView {
+            SuccessView(successText: "Your password has been updated successfully.") {
                 dismiss()
             }
         }

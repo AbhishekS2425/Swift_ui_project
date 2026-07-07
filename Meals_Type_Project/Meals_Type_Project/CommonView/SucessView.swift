@@ -13,6 +13,7 @@ struct SuccessView: View {
     @State private var scale: CGFloat = 0.2
     @State private var opacity = 0.0
     @State private var rotation = -30.0
+    var successText: String
     let onFinish: () -> Void
 
     var body: some View {
@@ -48,8 +49,8 @@ struct SuccessView: View {
                 Text("Success!")
                     .font(.largeTitle.bold())
                     .opacity(opacity)
-
-                Text("Your password has been updated successfully.")
+                
+                Text(successText)
                     .font(.body)
                     .foregroundStyle(.gray)
                     .multilineTextAlignment(.center)
@@ -71,7 +72,11 @@ struct SuccessView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                 dismiss()
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+//            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+//                onFinish()
+//            }
+            
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
                 onFinish()
             }
         }
@@ -79,5 +84,5 @@ struct SuccessView: View {
 }
 
 #Preview {
-    SuccessView(onFinish: {})
+    SuccessView(successText: "Success Message ", onFinish: {})
 }

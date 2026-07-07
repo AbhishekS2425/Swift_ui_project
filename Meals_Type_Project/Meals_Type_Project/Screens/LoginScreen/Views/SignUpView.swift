@@ -106,7 +106,7 @@ struct SignUpView: View {
             }
         }
         .navigationDestination(isPresented: $viewModel.showSuccess) {
-            SuccessView {
+            SuccessView(successText: "Your account has been created successfully.") {
                 dismiss()
             }
         }
