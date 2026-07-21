@@ -14,6 +14,8 @@ class MealsViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String? = nil
     @Published var showErrorAlert = false
+    @Published var showConfirmDialogBox = false
+    @Published var showProfile = false
     
     private let mealRepository: MealsRepositoryProtocol
     
@@ -22,6 +24,7 @@ class MealsViewModel: ObservableObject {
     }
     
     func fetchCategories() async {
+        showConfirmDialogBox = true
         isLoading = true
         errorMessage = nil
         defer {

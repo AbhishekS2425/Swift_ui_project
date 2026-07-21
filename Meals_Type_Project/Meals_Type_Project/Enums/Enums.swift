@@ -73,3 +73,37 @@ enum APILogger {
         print("=======================\n")
     }
 }
+
+enum CardType {
+    case visa, mastercard, amex, generic
+    var icon: String {
+        switch self {
+        case .visa:       return "v.circle.fill"
+        case .mastercard: return "m.circle.fill"
+        case .amex:       return "a.circle.fill"
+        case .generic:    return "creditcard.fill"
+        }
+    }
+    var label: String {
+        switch self {
+        case .visa:       return "VISA"
+        case .mastercard: return "Mastercard"
+        case .amex:       return "Amex"
+        case .generic:    return "Card"
+        }
+    }
+}
+
+enum PaymentMethod: String, CaseIterable, Identifiable {
+    case card   = "Credit / Debit Card"
+    case upi    = "UPI"
+    case wallet = "Wallet"
+    var id: String { rawValue }
+    var icon: String {
+        switch self {
+        case .card:   return "creditcard"
+        case .upi:    return "qrcode"
+        case .wallet: return "wallet.bifold"
+        }
+    }
+}
