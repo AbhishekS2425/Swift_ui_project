@@ -25,70 +25,57 @@ struct MealsHomeView: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 12) {
-                    if mealsViewModel.isLoading {
-                        ForEach(0..<8, id: \.self) { _ in
-                            CategoryCardShimmerView()
-                        }
-                    } else if filteredCategories.isEmpty {
-                        VStack(spacing: 12) {
-                            Image(systemName: "fork.knife.circle")
-                                .font(.system(size: 52))
-                                .foregroundColor(.gray.opacity(0.5))
-                            Text("No results for \"\(searchText)\"")
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 80)
-                    } else {
-                        ForEach(filteredCategories, id: \.idCategory) { meal in
-                            // let meal = mealsViewModel.mealCateogrie[index]
-                            NavigationLink(destination: CategoryDetailView(
-                                imageURL: meal.categoryThumb,
-                                description: meal.categoryDescription,
-                                categoryTypeName: meal.category
-                            )) {
-                                CategoryCardView(meal: meal)
+            VStack{
+                CustomAppBar(title: "Meal Categories", showTralingBtn: true, appBarTralingButton: {
+                    mealsViewModel.showProfile = true
+                })
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 12) {
+                        if mealsViewModel.isLoading {
+                            ForEach(0..<8, id: \.self) { _ in
+                                CategoryCardShimmerView()
                             }
-                            .buttonStyle(.plain)
+                        } else if filteredCategories.isEmpty {
+                            VStack(spacing: 12) {
+                                Image(systemName: "fork.knife.circle")
+                                    .font(.system(size: 52))
+                                    .foregroundColor(.gray.opacity(0.5))
+                                Text("No results for \"\(searchText)\"")
+                                    .font(.subheadline)
+                                    .foregroundColor(.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 80)
+                        } else {
+                            ForEach(filteredCategories, id: \.idCategory) { meal in
+                                // let meal = mealsViewModel.mealCateogrie[index]
+                                NavigationLink(destination: CategoryDetailView(
+                                    imageURL: meal.categoryThumb,
+                                    description: meal.categoryDescription,
+                                    categoryTypeName: meal.category
+                                )) {
+                                    CategoryCardView(meal: meal)
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
                     }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 20)
+                    .padding(.bottom, 20)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
-                .padding(.bottom, 20)
             }
-//            .background(LinearGradient(
-//                colors: [
-//                    Color(.blue.withAlphaComponent(0.15)),
-//                    Color("#EED0FF")
-//                ],
-//                startPoint: .topLeading,
-//                endPoint: .bottomTrailing
-//            ))
             .appGradientBackground()
             .appGradientBackground(AppGradient.diagonal)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Logout") {
-                        loginVM.showLogoutAlert = true
-                    }
-                }
+            .navigationDestination(isPresented: $mealsViewModel.showProfile) {
+                ProfileView()
             }
-            .navigationTitle("Meal Categories")
+            .navigationBarHidden(true)
             .refreshable {
                 Task {
                     await mealsViewModel.fetchCategories()
                 }
             }
-            .commonAlert(isPresented: $loginVM.showLogoutAlert,
-                         title: "Logout",
-                         message: "Are you sure you want to logout?",
-                         buttonTitle: "Logout", action: {
-                loginVM.logout()
-            })
             .commonAlert(isPresented: $mealsViewModel.showErrorAlert,
                          title: "Error",
                          message: mealsViewModel.errorMessage ?? "An unknown error occurred.",
