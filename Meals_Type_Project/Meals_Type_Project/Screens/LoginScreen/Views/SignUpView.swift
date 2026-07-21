@@ -58,6 +58,7 @@ struct SignUpView: View {
                             .frame(height: textFieldHeight)
                             .background(Color(.systemGray6))
                             .cornerRadius(16)
+                            .cardStyle()
                             HStack {
                                 if isSecure {
                                     SecureField("Password",
@@ -79,6 +80,7 @@ struct SignUpView: View {
                             .frame(height: textFieldHeight)
                             .background(Color(.systemGray6))
                             .cornerRadius(16)
+                            .cardStyle()
                             Button {
                                 viewModel.signUp()
                             } label: {

@@ -66,6 +66,7 @@ struct LoginView: View {
                                 .background(Color(.systemGray6))
                                 .cornerRadius(16)
                                 .textInputAutocapitalization(.never)
+                                .cardStyle()
                             
                             HStack {
                                 if isSecure {
@@ -88,13 +89,11 @@ struct LoginView: View {
                             .frame(height: textFieldHeight)
                             .background(Color(.systemGray6))
                             .cornerRadius(16)
+                            .cardStyle()
                         }
-                        
                         HStack {
-                            
                             Toggle("", isOn: $rememberMe)
                                 .labelsHidden()
-                            
                             Text("Remember Me")
                                 .font(.subheadline)
                             
@@ -205,6 +204,7 @@ struct LoginView: View {
             .cornerRadius(16)
         }
         .buttonStyle(.plain)
+        .cardStyle()
     }
 }
 

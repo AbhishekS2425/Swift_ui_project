@@ -76,6 +76,7 @@ struct ForgotPasswordView: View {
                             .frame(height: textFieldHeight)
                             .background(Color(.systemGray6))
                             .cornerRadius(16)
+                            .cardStyle()
                             Button {
                                 viewModel.forgotPassword()
                             } label: {
