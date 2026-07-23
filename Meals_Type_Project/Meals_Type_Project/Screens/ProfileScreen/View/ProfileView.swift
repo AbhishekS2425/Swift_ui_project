@@ -17,7 +17,7 @@ struct ProfileView: View {
                 CustomAppBar(showleftBtn: true, title: "Profile", showTralingBtn: false)
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 16) {
-                        ProfileNameCardView(icon: "person.crop.circle", title: loginVM.userName, mobileNo: "+918762340123") {
+                        ProfileNameCardView(icon: "person.crop.circle", title: "Nitesh Singh", mobileNo: "+918762340123") {
                             profileViewModel.showEditProfile = true
                         }
                         Text("Manage")
@@ -28,31 +28,31 @@ struct ProfileView: View {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             
                             ManageRow(icon: "bookmark", title: "Hotlists") {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             
                             ManageRow(icon: "figure.walk", title: "Been here") {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             
                             ManageRow(icon: "flame", title: "My Hype list") {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             
                             ManageRow(icon: "creditcard", title: "Payment settings") {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             
                             ManageRow(icon: "paintpalette", title: "Appearance", trailingText: "Light") {
                                 // action
@@ -66,12 +66,12 @@ struct ProfileView: View {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             ManageRow(icon: "bubble.left.and.bubble.right", title: "Chat with us") {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             ManageRow(icon: "square.and.arrow.up", title: "Share feedback") {
                             }
                         }
@@ -83,12 +83,12 @@ struct ProfileView: View {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             ManageRow(icon: "info.circle", title: "About us") {
                                 // action
                             }
                             Divider().padding(.leading, 20)
-                                .padding(.trailing, 20)
+                                     .padding(.trailing, 20)
                             ManageRow(icon: "rectangle.portrait.and.arrow.right", title: "Logout") {
                                 loginVM.showLogoutAlert = true
                             }
@@ -108,9 +108,9 @@ struct ProfileView: View {
             })
             .appGradientBackground()
             .appGradientBackground(AppGradient.diagonal)
-            .navigationDestination(isPresented: $profileViewModel.showEditProfile) {
-                ProfileEditView()
-            }
+        }
+        .navigationDestination(isPresented: $profileViewModel.showEditProfile) {
+            ProfileEditView()
         }
     }
 }
@@ -122,15 +122,15 @@ struct ProfileNameCardView: View {
     var action: () -> Void
     
     var body: some View {
-        VStack(spacing: 10) {
-            Button(action: action){
-                HStack(spacing: 16) {
+        Button(action: action){
+            VStack(spacing: 10) {
+                HStack(spacing: 8) {
                     Image(systemName: icon)
                         .font(.system(size: 50, weight: .regular))
                         .foregroundColor(.primary)
                        // .frame(width: 24, height: 24)
 
-                    VStack(spacing: 4){
+                    VStack(alignment: .leading, spacing: 4){
                         Text(title ?? "Ajay")
                             .font(.body.weight(.semibold))
                             .foregroundColor(.primary)
@@ -140,16 +140,17 @@ struct ProfileNameCardView: View {
                     }
                     Spacer()
                 }
+                Divider().padding(.leading, 4)
+                         .padding(.trailing, 4)
+                Text("Complete your profile. so we can surprise you on your special days!")
+                    .font(.system(size: 14, weight: .regular))
+                    .foregroundColor(.gray)
+                    .multilineTextAlignment(.leading)
             }
-            Divider().padding(.leading, 4)
-                     .padding(.trailing, 4)
-            Text("Complete your profile. so we can surprise you on your special days!")
-                .font(.system(size: 14, weight: .regular))
-                .foregroundColor(.gray)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .cardStyle()
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
-        .cardStyle()
     }
 }
 
