@@ -53,6 +53,12 @@ struct SignUpView: View {
                                 .lineSpacing(4)
                         }
                         VStack(spacing: 18) {
+                            TextField("Name",text: $viewModel.setUserName)
+                                .padding()
+                                .frame(height: textFieldHeight)
+                                .background(Color(.systemGray6))
+                                .cornerRadius(16)
+                                .cardStyle()
                             TextField("Email",text: $viewModel.setEmail)
                             .padding()
                             .frame(height: textFieldHeight)

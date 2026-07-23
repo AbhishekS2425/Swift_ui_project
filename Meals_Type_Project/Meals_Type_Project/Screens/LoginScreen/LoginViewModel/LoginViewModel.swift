@@ -12,6 +12,7 @@ import Combine
 class LoginViewModel: ObservableObject {
 
     @Published var email = ""
+    @Published var userName = ""
     @Published var password = ""
     @Published var isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
     @Published var errorMessage = ""
@@ -22,15 +23,19 @@ class LoginViewModel: ObservableObject {
     @Published var showSuccess = false
     @Published var setEmail = ""
     @Published var setPassword = ""
+    @Published var setUserName = ""
 
     private var validEmail = "abhi.share@gmail.com"
     private var validPassword = "123456789@"
     private let passwordKey = "savedPassword"
     private let emailKey = "savedEmail"
+    private let userNameKey = "savedUserName"
+    private var validUserName = "Abhi"
 
     init() {
         validEmail = UserDefaults.standard.string(forKey: emailKey) ?? "abhi.share@gmail.com"
         validPassword = UserDefaults.standard.string(forKey: passwordKey) ?? "123456789@"
+        validUserName = UserDefaults.standard.string(forKey: userNameKey) ?? "Abhi"
     }
     
     func login() {
@@ -56,6 +61,10 @@ class LoginViewModel: ObservableObject {
     }
     
     func signUp() {
+        guard !setUserName.isEmpty else {
+            showError("Please enter username.")
+            return
+        }
         guard !setEmail.isEmpty else {
             showError("Please enter email.")
             return
@@ -74,12 +83,16 @@ class LoginViewModel: ObservableObject {
         }
         validEmail = setEmail
         validPassword = setPassword
+        validUserName = setUserName
         UserDefaults.standard.set(validEmail, forKey: emailKey)
         UserDefaults.standard.set(validPassword, forKey: passwordKey)
+        UserDefaults.standard.set(validUserName, forKey: userNameKey)
+        userName = setUserName
         email = setEmail
         password = setPassword
         setEmail = ""
         setPassword = ""
+        setUserName = ""
         showSuccess = true
     }
     
